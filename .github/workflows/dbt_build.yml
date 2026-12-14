@@ -17,7 +17,6 @@ jobs:
       - run: uv run --no-sync python scripts/download_data.py
       - run: uv run --no-sync dbt build --profiles-dir ../ci
         working-directory: analytics
-        working-directory: analytics
       - run: |
           gh release create warehouse --notes "Warehouse — auto-built by dbt" || true
           gh release upload warehouse data/prod.duckdb --clobber
