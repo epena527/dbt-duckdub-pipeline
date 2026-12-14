@@ -14,8 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --frozen
-      - run: uv run python scripts/download_data.py
-      - run: uv run dbt build --profiles-dir ../ci
+      - run: uv run --no-sync python scripts/download_data.py
+      - run: uv run --no-sync dbt build --profiles-dir ../ci
+        working-directory: analytics
         working-directory: analytics
       - run: |
           gh release create warehouse --notes "Warehouse — auto-built by dbt" || true
