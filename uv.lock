@@ -1,11 +1,30 @@
 version = 1
 revision = 5
 requires-python = "==3.14.*"
+resolution-markers = [
+    "platform_machine != 'AMD64' or sys_platform != 'win32'",
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+]
+
+[[package]]
+name = "dbt"
+version = "2.0.6"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "platform_machine != 'AMD64' or sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "mashumaro", extra = ["msgpack"] },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b2/a0/89db2b6e0abc254b31ef9995af17b76b1eef27b2362d8be0120add315abf/dbt-2.0.6.tar.gz", hash = "sha256:1e1b69302fcaa5e30fb0ab76e845693e679cad4ae48cbdfab3b425a33a94af16", size = 3291, upload-time = "2026-09-19T13:22:27.612Z" }
 
 [[package]]
 name = "dbt"
 version = "2.0.6"
 source = { path = "wheels/dbt-2.0.6-cp311-abi3-win_amd64.whl" }
+resolution-markers = [
+    "platform_machine == 'AMD64' and sys_platform == 'win32'",
+]
 dependencies = [
     { name = "mashumaro", extra = ["msgpack"] },
 ]
@@ -21,14 +40,16 @@ name = "dbt-duckdub-pipeline"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "dbt" },
+    { name = "dbt", version = "2.0.6", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'AMD64' or sys_platform != 'win32'" },
+    { name = "dbt", version = "2.0.6", source = { path = "wheels/dbt-2.0.6-cp311-abi3-win_amd64.whl" }, marker = "platform_machine == 'AMD64' and sys_platform == 'win32'" },
     { name = "mashumaro" },
     { name = "truststore" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "dbt", path = "wheels/dbt-2.0.6-cp311-abi3-win_amd64.whl" },
+    { name = "dbt", marker = "platform_machine != 'AMD64' or sys_platform != 'win32'", specifier = "==2.0.6" },
+    { name = "dbt", marker = "platform_machine == 'AMD64' and sys_platform == 'win32'", path = "wheels/dbt-2.0.6-cp311-abi3-win_amd64.whl" },
     { name = "mashumaro", specifier = ">=3.17,<4" },
     { name = "truststore", specifier = ">=0.10.5" },
 ]
