@@ -1,7 +1,7 @@
 # Automated Job Postings Pipeline (v1) - dbt + DuckDB
 
-[![dbt build & publish](https://github.com/lukebarousse/dbt_Analytics_Engineering_Course/actions/workflows/dbt_build.yml/badge.svg)](https://github.com/lukebarousse/dbt_Analytics_Engineering_Course/actions/workflows/dbt_build.yml)
-[![dbt Docs](https://img.shields.io/badge/dbt_docs-live-blue)](https://lukebarousse.github.io/dbt_Analytics_Engineering_Course/project1/)
+[![dbt build & publish](https://github.com/epena527/dbt-duckdub-pipeline/actions/workflows/dbt_build.yml/badge.svg)](https://github.com/epena527/dbt-duckdub-pipeline/actions)
+[![dbt Docs](https://img.shields.io/badge/dbt_docs-live-blue)](https://epena527.github.io/dbt-duckdub-pipeline/)
 
 ![dbt pipeline diagram](img/dbt_pipeline.png)
 
@@ -17,8 +17,8 @@ A public dbt + DuckDB pipeline over ~692k real job postings, rebuilt and republi
 | --- | --- | --- |
 | **dbt pipeline** | sources → cleaned model → insight marts | [`analytics/models/`](analytics/models/) |
 | **Data tests** | `unique` / `not_null` on every mart grain | [`schema.yml`](analytics/models/schema.yml) |
-| **Hosted dbt docs** | lineage, descriptions, column tests | [Live docs site](https://lukebarousse.github.io/dbt_Analytics_Engineering_Course/project1/) |
-| **Public CI** | build + test + publish on every push | [Actions workflow](https://github.com/lukebarousse/dbt_Analytics_Engineering_Course/actions/workflows/dbt_build.yml) |
+| **Hosted dbt docs** | lineage, descriptions, column tests | [Live docs site](https://epena527.github.io/dbt-duckdub-pipeline/) |
+| **Public CI** | build + test + publish on every push | [Actions workflow](https://github.com/epena527/dbt-duckdub-pipeline/actions) |
 | **Environments** | local `dev` vs CI `prod` targets | [`ci/profiles.yml`](ci/profiles.yml) |
 | **Published warehouse** | one `ATTACH`, queryable by anyone | [Query it](#query-the-published-warehouse) |
 
@@ -87,7 +87,7 @@ SELECT * FROM monthly_summary;
 
 Docs are generated with `dbt docs generate` and published to GitHub Pages:
 
-**→ []()**
+**→ [https://epena527.github.io/dbt-duckdub-pipeline/](https://epena527.github.io/dbt-duckdub-pipeline/)**
 
 The site shows:
 
